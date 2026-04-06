@@ -1,0 +1,47 @@
+/* CSS puro sin frameworks para no engordar la carga tontamente */
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { margin: 0; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; }
+
+.container { display: none; width: 100%; max-width: 900px; background: white; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; }
+.container.active { display: flex; }
+
+#login-screen { flex-direction: column; max-width: 400px; padding: 40px; }
+input { margin-bottom: 15px; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 4px; }
+button { padding: 10px; font-size: 16px; cursor: pointer; border: none; background: #007bff; color: white; border-radius: 4px; margin-bottom: 10px; }
+button:hover { background: #0056b3; }
+
+#login-error { color: red; font-size: 14px; text-align: center; }
+
+/* Dashboard layout */
+#dashboard { height: 80vh; align-items: stretch; }
+.sidebar { width: 250px; background: #343a40; color: white; display: flex; flex-direction: column; padding: 20px; }
+.sidebar h3 { text-align: center; margin-top: 0; }
+.sidebar button { background: #495057; text-align: left; margin-bottom: 5px; }
+.sidebar button:hover { background: #6c757d; }
+
+/* Botón de huida táctico (Doble línea) */
+.btn-huir {
+    margin-top: auto; 
+    background: #dc3545 !important; 
+    font-weight: bold; 
+    text-align: center !important; 
+    line-height: 1.5;
+}
+.btn-huir:hover { background: #c82333 !important; }
+
+.content { flex-grow: 1; padding: 30px; overflow-y: auto; }
+section { display: none; }
+section.active { display: block; }
+
+/* Tarjetas y Tablas */
+.cards { display: flex; gap: 10px; margin-bottom: 20px; }
+.card { flex: 1; padding: 15px; background: #e9ecef; text-align: center; border-radius: 5px; font-weight: bold; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th { background-color: #f2f2f2; }
+
+/* Botones de fichaje */
+.btn-fichar { width: 100%; padding: 20px; font-size: 20px; font-weight: bold; }
+.entrada { background: #28a745; }
+.pausa { background: #ffc107; color: black; }
+.salida { background: #6c757d; }

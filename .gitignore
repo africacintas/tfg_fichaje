@@ -1,0 +1,5 @@
+# Ignorar los agujeros negros y la basura temporal
+node_modules/
+db_data/
+.env
+.DS_Store

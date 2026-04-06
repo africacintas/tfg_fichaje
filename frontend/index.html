@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASIR Fichajes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="container active">
+        <h2>Ingreso al Sistema</h2>
+        <input type="email" id="email" placeholder="Email (ej: curro@empresa.com)">
+        <input type="password" id="password" placeholder="Contraseña (ej: 123)">
+        <button onclick="hacerLogin()">Entrar</button>
+        <p id="login-error"></p>
+    </div>
+
+    <div id="dashboard" class="container">
+        <aside class="sidebar">
+            <h3 id="user-name">Usuario</h3>
+            <button onclick="mostrarSeccion('fichar')">Fichar</button>
+            <button onclick="mostrarSeccion('registros')">Mis Registros</button>
+            <button id="btn-admin" style="display: none;" onclick="mostrarSeccion('admin')">Administración</button>
+            <button class="btn-huir" onclick="cerrarSesion()">
+                🏃‍♂️ HUIR DEL TRABAJO <br> (Cerrar Sesión)
+            </button>
+        </aside>
+
+        <main class="content">
+            <section id="sec-fichar" class="active">
+                <h2>Fichar Ahora</h2>
+                <button class="btn-fichar entrada" onclick="registrarFichaje('entrada')">Entrada</button>
+                <button class="btn-fichar pausa" onclick="registrarFichaje('pausa')">Pausa / Café</button>
+                <button class="btn-fichar salida" onclick="registrarFichaje('salida')">Salida</button>
+                <p id="geo-status"></p>
+            </section>
+
+            <section id="sec-registros">
+                <h2>Historial y Horas (Hoy)</h2>
+                <div class="cards">
+                    <div class="card">Horas Totales: <span id="h-total">0</span></div>
+                    <div class="card">Trabajo Neto: <span id="h-neta">0</span></div>
+                    <div class="card">Horas Extra: <span id="h-extra">0</span></div>
+                </div>
+                <table id="tabla-registros">
+                    <thead><tr><th>Tipo</th><th>Fecha/Hora</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <section id="sec-admin">
+                <h2>Estado de la Plantilla</h2>
+                <button onclick="cargarEstadoAdmin()">Refrescar</button>
+                <table id="tabla-admin">
+                    <thead><tr><th>Nombre</th><th>Estado</th><th>Última Actividad</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
